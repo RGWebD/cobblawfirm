@@ -21,7 +21,7 @@ def home():
            ('A plan that fits your family','“Every client situation is unique.” The aim is a cost-effective, efficient solution for your needs and wants.','From the firm’s website')]
     st=''.join(f'<li class="step" style="--i:{i}"><span class="box" aria-hidden="true"><svg viewBox="0 0 48 48"><path pathLength="1" d="M10 25l9 9 19-20"/></svg></span><div><p class="st-n">Step {i+1}</p><h3>{a}</h3><p>{b}</p>{chip(c)}</div></li>' for i,(a,b,c) in enumerate(steps))
     body=f'''<body class="home">{header("index.html")}
-<div class="intro" hidden aria-hidden="true"><div class="i-folder"><div class="i-back"></div><div class="i-cover"><span class="i-lab">THE COBB LAW FIRM, P.A.</span><span class="i-seal">{SEAL}</span><span class="i-est">Est. 1984 · Orange Park</span></div></div><p class="i-skip">Click or press any key to skip</p></div>
+<div class="intro" hidden aria-hidden="true"><div class="i-folder"><div class="i-back"><div class="i-sheet"><span>RE: YOUR FAMILY’S FILE</span><b>Law you can understand.</b><i></i><i></i><i class="s"></i></div></div><div class="i-cover"><span class="i-lab">THE COBB LAW FIRM, P.A.</span><span class="i-seal">{SEAL}</span><span class="i-est">Est. 1984 · Orange Park</span></div></div><p class="i-skip">Click or press any key to skip</p></div>
 <main id="main">
 <section class="hero"><div class="paper-lines" aria-hidden="true"></div><div class="wrap hero-in">
 <div class="hero-tx"><p class="kick" data-r>File no. 1984 · Orange Park, Florida</p>
@@ -48,7 +48,7 @@ def home():
 <div class="picks" role="group" aria-label="Your situation">{picks}</div></div>
 <div class="folder-card" data-areas="{areas_json}" aria-live="polite"><div class="fc-tab" aria-hidden="true">NEW FILE</div><div class="fc-body">
 <p class="fc-re"><span>RE:</span> <span class="fc-area">Choose a situation</span></p><p class="fc-sub">The matching practice area appears here.</p>
-<p class="fc-say">When you call, you can simply say: <q class="fc-q">“I’d like to make an appointment.”</q></p>
+<p class="fc-say">When you call, you can simply say: <span class="fc-q">“I’d like to make an appointment.”</span></p>
 <div class="ctas">{callbtn()}<a class="btn ghost fc-link" href="practice-areas.html">{ic("doc")}<span>Read more</span></a></div>
 <p class="gen">Please don’t share case details here or by text. The office takes calls at {PHONE}.</p></div></div></div></section>
 <section class="sec teasers"><div class="wrap">{sec_h("In this file","Three more pages, kept simple.","",True)}

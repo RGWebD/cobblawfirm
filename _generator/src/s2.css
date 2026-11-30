@@ -1,7 +1,7 @@
 /* hero */
 .hero{position:relative;padding:clamp(40px,6vw,84px) 0 clamp(56px,7vw,96px);overflow:hidden}
 .paper-lines{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 35px,rgba(169,188,205,.32) 35px 36px);mask:linear-gradient(90deg,transparent 30%,#000 75%);-webkit-mask:linear-gradient(90deg,transparent 30%,#000 75%);pointer-events:none}
-.hero-in{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero-in{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,5vw,72px);align-items:center}
 .hero-in>*{min-width:0}
 .h1v{display:block}.h1v em{display:inline-block}
 .hero .lead{margin-bottom:28px}
@@ -105,7 +105,7 @@
 .fc-area.typing::after{content:"▍";color:var(--wax);animation:blink .8s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .fc-sub{font:600 26px/1.2 var(--disp);color:var(--ink)}
-.fc-say{color:#2d3846}.fc-say q{font-style:italic}
+.fc-say{color:#2d3846}.fc-say .fc-q{font-style:italic}
 .folder-card .gen{padding-bottom:20px;color:#5a6470}
 .folder-card .ctas{margin:18px 0 4px}
 /* teasers */
@@ -131,3 +131,5 @@
 .stamp .seal-svg{position:relative}
 .cta.in .stamp{transform:scale(1) rotate(-8deg);opacity:1}
 .cta-in>*{min-width:0}
+.sheet{grid-column:1;grid-row:1}.ftabs{grid-column:2;grid-row:1}
+@media (max-width:700px){.sheet{grid-column:1;grid-row:2}.ftabs{grid-column:1;grid-row:1}}
