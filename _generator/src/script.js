@@ -38,7 +38,7 @@ const fc=$('.folder-card');
 if(fc){const A=JSON.parse(fc.dataset.areas),area=$('.fc-area',fc),sub=$('.fc-sub',fc),q=$('.fc-q',fc),lk=$('.fc-link',fc);let tm=null;
  $$('.pick').forEach(b=>b.addEventListener('click',()=>{$$('.pick').forEach(x=>x.setAttribute('aria-pressed',x===b));const id=b.dataset.area,[name,short]=A[id];
   const label=name.toUpperCase();sub.textContent=short;q.textContent=`“Hello, I’d like to make an appointment about ${name.toLowerCase().replace('wills & trusts','a will or trust').replace('lifetime documents','lifetime documents like a power of attorney')}.”`;
-  lk.href='practice-areas.html#'+id;$('span',lk).textContent='Read about '+name;
+  lk.href=A[id][2]||('practice-areas.html#'+id);$('span',lk).textContent='Read about '+name;
   clearInterval(tm);if(RM){area.textContent=label;return}area.textContent='';area.classList.add('typing');let i=0;tm=setInterval(()=>{area.textContent=label.slice(0,++i);if(i>=label.length){clearInterval(tm);area.classList.remove('typing')}},38)}))}
 /* CTA stamp */
 const ctas=$$('.cta');if(RM)ctas.forEach(c=>c.classList.add('in'));else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.35});ctas.forEach(c=>io.observe(c))}
@@ -46,7 +46,22 @@ const ctas=$$('.cta');if(RM)ctas.forEach(c=>c.classList.add('in'));else{const io
 const idx=$$('.idx a');if(idx.length&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)idx.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});$$('.doc').forEach(d=>io.observe(d))}
 /* appointment book: today in Orange Park (America/New_York) */
 const ab=$('.ab-days');if(ab){const d=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short'}).format(new Date());const li=$(`li[data-day="${d}"]`,ab);
- if(li){li.classList.add('today');const t=$('.ab-today');if(t)t.textContent='Today is '+$('.dn',li).textContent+(/Closed/.test(li.textContent)?' · office typically closed':' · typically in, call first')}}
+ if(li){li.classList.add('today');const t=$('.ab-today');if(t)t.textContent='Today is '+$('.dn',li).textContent+(/Closed/.test(li.textContent)?' · office closed':' · office open, call first')}}
+/* practice-areas dropdown: hover + focus on desktop, tap on mobile, Esc closes */
+$$('.dd').forEach(dd=>{const b=$('.dd-btn',dd),m=$('.dd-menu',dd);let t=null;
+ const set=o=>{dd.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Hide practice areas':'Show practice areas')};
+ const hover=matchMedia('(hover:hover)');
+ dd.addEventListener('mouseenter',()=>{if(!hover.matches)return;clearTimeout(t);set(true)});
+ dd.addEventListener('mouseleave',()=>{if(!hover.matches)return;t=setTimeout(()=>{if(!dd.contains(document.activeElement))set(false)},160)});
+ let esc=false;dd.addEventListener('focusin',()=>{clearTimeout(t);if(esc){esc=false;return}set(true)});
+ dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))set(false)});
+ b.addEventListener('click',()=>set(!dd.classList.contains('open')));
+ dd.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){e.preventDefault();set(false);esc=true;b.focus({preventScroll:true});esc=false}
+  if(e.key==='ArrowDown'&&(e.target===b||e.target===dd.firstElementChild)){e.preventDefault();set(true);const f=$('a',m);if(f)f.focus()}});
+ document.addEventListener('click',e=>{if(!dd.contains(e.target))set(false)})});
+$$('.mdd-btn').forEach(b=>{const m=document.getElementById(b.getAttribute('aria-controls'));
+ b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Hide practice areas':'Show practice areas');m.hidden=!o});
+ b.closest('.mdd').addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){b.click();b.focus()}})});
 /* demo pill */
 const dm=$('.demo');if(dm)$('button',dm).addEventListener('click',()=>dm.remove());
 /* ledger easter egg: type 1984 */

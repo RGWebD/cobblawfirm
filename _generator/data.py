@@ -20,10 +20,10 @@ AREAS=[
   'A will says who receives your property and who should handle your estate. A trust can hold property during your lifetime and pass it on later, often without a full probate case. Which tool fits depends on your family and what you own.',
   ['Last will and testament','Revocable (living) trusts','Updating older documents','Questions about which fits you']),
  ('planning','Estate Planning','A plan your family can follow',
-  'Estate planning means deciding ahead of time who inherits, who can make decisions for you if you cannot, and how to make things easier for the people you leave behind. The firm describes its focus as basic estate planning.',
+  'Estate planning means deciding ahead of time who inherits, who can make decisions for you if you cannot, and how to make things easier for the people you leave behind. Our practice focuses on basic estate planning.',
   ['Wills and trusts together','Choosing who will be in charge','Beneficiary questions','Reviewing an existing plan']),
  ('alternatives','Probate Alternatives','When full probate may not be needed',
-  'Not every estate needs full probate. Depending on the facts, Florida law offers shorter routes, such as summary administration, and some property passes straight to a named beneficiary. A conversation can sort out what may apply.',
+  'Not every estate needs full probate. Depending on the facts, Florida law offers shorter routes, such as summary administration, and some property passes straight to a named beneficiary. A conversation can sort out which route fits.',
   ['Summary administration','Property that passes outside probate','Small or older estates','Talking through the options']),
  ('lifetime','Lifetime Documents','Papers that speak for you while you are living',
   'Lifetime documents work during your life rather than after it. They typically include a durable power of attorney for financial matters, a designation of health care surrogate and a living will, so the right person can act if you are unable to.',
@@ -52,9 +52,9 @@ PICKS=[
 ]
 FAQ=[
  ('Where is the office?',f'The Cobb Law Firm, P.A. is at {STREET}, {CITY}, Florida {ZIP}.'),
- ('Do I need an appointment?','Yes. The firm’s website says consultations are by appointment only, so please call (904) 269-5800 to set a time.'),
- ('What are the office hours?','The firm’s website says office hours vary and that the office is typically available Monday through Thursday, 9 AM to 2 PM. Google lists no hours, so please call to confirm.'),
- ('Can I text the office?','The attorney’s Florida Bar profile lists (904) 269-5800 with “No Text Messages.” Please call.'),
+ ('Do I need an appointment?','Yes. Consultations are by appointment only, so please call (904) 269-5800 to set a time.'),
+ ('What are the office hours?','The office is open Monday through Thursday, 9 AM to 2 PM. Office hours can vary, so please call ahead to set your appointment.'),
+ ('Can I text the office?','The office does not take text messages. Please call (904) 269-5800.'),
  ('What kinds of matters does the firm handle?','Probate, wills and trusts, estate planning, probate alternatives, lifetime documents and guardian advocacy.'),
- ('Is Mary C. Cobb a member of The Florida Bar?',f'Yes. On {CHECKED}, The Florida Bar’s public member profile (Bar #23972) listed Mary Cottrell Cobb as a member in good standing and eligible to practice law in Florida, admitted 06/16/2006.'),
+ ('Is Mary C. Cobb a member of The Florida Bar?','Yes. Mary C. Cobb (Florida Bar #23972) is a member in good standing of The Florida Bar and eligible to practice law in Florida. She was admitted in 2006.'),
 ]

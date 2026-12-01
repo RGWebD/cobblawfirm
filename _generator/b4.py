@@ -11,12 +11,12 @@ def visit():
     body=f'''<body>{header("visit.html")}<main id="main">
 {phero("vi","Visit","Come see us on <em>Stowe Avenue.</em>","Visit The Cobb Law Firm, P.A. at 431 Stowe Avenue, Orange Park, Florida 32073. Call (904) 269-5800 for an appointment.","Consultations are by appointment only. Call first, then come to the office at 431 Stowe Avenue in Orange Park.","Tab C · Address on file",env)}
 <section class="sec visit-sec"><div class="wrap v-grid">
-<div class="mapcard" data-r><span class="corner tl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span><iframe title="Map of 431 Stowe Ave, Orange Park, FL" src="https://maps.google.com/maps?q={LAT},{LNG}&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><p class="cap">431 Stowe Ave, Orange Park, FL 32073 · map pin by the listing’s coordinates</p></div>
-<div class="vcard" data-r><p class="kick">The office</p><h2>{NAME}</h2><p class="v-addr">{STREET}<br>{CITY}, Florida {ZIP}</p><a class="bigphone" href="tel:{TEL}">{PHONE}</a><p class="note">Please call; the attorney’s Bar profile says no text messages.</p><div class="ctas">{callbtn()}{dirbtn()}</div>
-<ul class="attrs"><li>{ic("cal")}Consultations by appointment only</li><li>{ic("access")}Wheelchair-accessible entrance</li><li>{ic("car")}Parking lot on site</li><li>{ic("key")}Restroom</li></ul>{chip("Appointments: firm’s website · Access and parking: Google listing")}</div></div></section>
-<section class="sec hours-sec"><div class="wrap h-grid"><div>{sec_h("The appointment book","When the office is typically in.","The firm’s website says office hours vary and that it is typically available Monday through Thursday, 9 AM to 2 PM. Google lists no hours, so please call to confirm before you come.")}
+<div class="mapcard" data-r><span class="corner tl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span><iframe title="Map of 431 Stowe Ave, Orange Park, FL" src="https://maps.google.com/maps?q={LAT},{LNG}&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><p class="cap">431 Stowe Ave, Orange Park, FL 32073</p></div>
+<div class="vcard" data-r><p class="kick">The office</p><h2>{NAME}</h2><p class="v-addr">{STREET}<br>{CITY}, Florida {ZIP}</p><a class="bigphone" href="tel:{TEL}">{PHONE}</a><p class="note">Please call; the office does not take text messages.</p><div class="ctas">{callbtn()}{dirbtn()}</div>
+<ul class="attrs"><li>{ic("cal")}Consultations by appointment only</li><li>{ic("access")}Wheelchair-accessible entrance</li><li>{ic("car")}Parking lot on site</li><li>{ic("key")}Restroom</li></ul></div></div></section>
+<section class="sec hours-sec"><div class="wrap h-grid"><div>{sec_h("The appointment book","When the office is in.","The office is open Monday through Thursday, 9 AM to 2 PM. Hours can vary, so please call ahead to set your appointment.")}
 <a class="rating" href="{GMAPS}" target="_blank" rel="noopener" data-r><span class="rt-n">4.0</span><span><b>Google rating · 8 reviews</b><span>Read the reviews on Google ↗</span></span></a></div>
-<div class="abook" data-r><p class="ab-h"><span>Week at a glance</span><span class="ab-today" aria-live="polite"></span></p><ul class="ab-days">{rows}</ul><p class="gen">Hours as published on the firm’s website. Hours vary; call to confirm.</p></div></div></section>
+<div class="abook" data-r><p class="ab-h"><span>Week at a glance</span><span class="ab-today" aria-live="polite"></span></p><ul class="ab-days">{rows}</ul><p class="gen">Consultations by appointment only.</p></div></div></section>
 <section class="sec faq-sec"><div class="wrap faq-in">{sec_h("Questions","Before you visit.","")}<div class="fqs" data-r>{faq}</div></div></section></main>
 {cta_band("Come see us on Stowe Avenue.","Call first to set your appointment, then use the directions button for the drive.","Address on file")}{footer()}</body></html>'''
     return head(f'Visit & Contact | 431 Stowe Ave, Orange Park FL | {NAME}','Visit The Cobb Law Firm, P.A. at 431 Stowe Ave, Orange Park, FL 32073. Consultations by appointment; call (904) 269-5800. Map, typical hours, parking and FAQ.','visit.html',ld)+body
@@ -31,16 +31,18 @@ def notfound():
     page=re.sub(r'(href|src)="(?!https?:|tel:|#|mailto:|/)([^"]+)"',lambda m:f'{m.group(1)}="{b}{m.group(2)}"',page)
     return page
 def llms():
-    a='\n'.join(f'- {x[1]}: {x[3]}' for x in AREAS)
+    from areas import PAGES
+    a='\n'.join(f'- {x[1]} ({BASE}{PAGES[x[0]]["slug"]}): {x[3]}' for x in AREAS)
+    pl='\n'.join(f'  - [{x[1]}]({BASE}{PAGES[x[0]]["slug"]}): {PAGES[x[0]]["desc"]}' for x in AREAS)
     return f'''# {NAME}
-> Probate and estate planning law firm in Orange Park, Florida (Google listing: "{GNAME}"). Successor to Cobb & Cobb, P.A. and to the solo practice Richard W. Cobb, Esq. opened in 1984. Responsible attorney: {ATTY} (Florida Bar #23972).
+> Probate and estate planning law firm in Orange Park, Florida ("{GNAME}"). Successor to Cobb & Cobb, P.A. and to the solo practice Richard W. Cobb, Esq. opened in 1984. Responsible attorney: {ATTY} (Florida Bar #23972).
 
 - Address: {ADDR}
-- Phone: {PHONE} (calls only; the Bar profile says no text messages)
-- Appointments: consultations by appointment only (firm website)
-- Hours: the firm's website says hours vary, typically Monday–Thursday 9 AM–2 PM. Google lists no hours. Call to confirm.
-- Florida Bar status (checked {CHECKED} on floridabar.org): Mary Cottrell Cobb, member in good standing, eligible to practice law in Florida, admitted 06/16/2006, 10-year discipline history: none. {BAR}
-- Accessibility (Google): wheelchair-accessible entrance, parking lot, restroom.
+- Phone: {PHONE} (calls only; no text messages)
+- Appointments: consultations by appointment only
+- Hours: Monday–Thursday 9 AM–2 PM; hours can vary, so call ahead
+- Florida Bar: Mary Cottrell Cobb, #23972, member in good standing, eligible to practice law in Florida, admitted 2006. {BAR}
+- Accessibility: wheelchair-accessible entrance, parking lot, restroom.
 - Google rating: 4.0 from 8 reviews: {GMAPS}
 
 ## Practice areas
@@ -49,11 +51,12 @@ def llms():
 ## Pages
 - [Home]({BASE}): overview, how the firm works, history figures and a situation guide
 - [Practice Areas]({BASE}practice-areas.html): the six practice areas and a glossary of estate terms
+{pl}
 - [Our History]({BASE}our-history.html): history since 1984, attorney biography and Florida Bar record
-- [Visit]({BASE}visit.html): address, map, typical hours, access and FAQ
+- [Visit]({BASE}visit.html): address, map, office hours, access and FAQ
 
 ## Notes
 - Attorney advertising. The hiring of a lawyer is an important decision that should not be based solely upon advertisements.
 - General information only, not legal advice. Contacting the firm does not create an attorney-client relationship.
-- This is a design preview built by RGWebD from the firm's public website, its Google listing and The Florida Bar's public profile.
+- This is a design preview by RGWebD.
 '''

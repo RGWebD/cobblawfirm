@@ -1,29 +1,35 @@
 # The Cobb Law Firm, P.A.
-> Probate and estate planning law firm in Orange Park, Florida (Google listing: "Mary Cobb Attorney at Law"). Successor to Cobb & Cobb, P.A. and to the solo practice Richard W. Cobb, Esq. opened in 1984. Responsible attorney: Mary C. Cobb, Esq. (Florida Bar #23972).
+> Probate and estate planning law firm in Orange Park, Florida ("Mary Cobb Attorney at Law"). Successor to Cobb & Cobb, P.A. and to the solo practice Richard W. Cobb, Esq. opened in 1984. Responsible attorney: Mary C. Cobb, Esq. (Florida Bar #23972).
 
 - Address: 431 Stowe Ave, Orange Park, FL 32073
-- Phone: (904) 269-5800 (calls only; the Bar profile says no text messages)
-- Appointments: consultations by appointment only (firm website)
-- Hours: the firm's website says hours vary, typically Monday–Thursday 9 AM–2 PM. Google lists no hours. Call to confirm.
-- Florida Bar status (checked Nov 30, 2026 on floridabar.org): Mary Cottrell Cobb, member in good standing, eligible to practice law in Florida, admitted 06/16/2006, 10-year discipline history: none. https://www.floridabar.org/directories/find-mbr/profile/?num=23972
-- Accessibility (Google): wheelchair-accessible entrance, parking lot, restroom.
+- Phone: (904) 269-5800 (calls only; no text messages)
+- Appointments: consultations by appointment only
+- Hours: Monday–Thursday 9 AM–2 PM; hours can vary, so call ahead
+- Florida Bar: Mary Cottrell Cobb, #23972, member in good standing, eligible to practice law in Florida, admitted 2006. https://www.floridabar.org/directories/find-mbr/profile/?num=23972
+- Accessibility: wheelchair-accessible entrance, parking lot, restroom.
 - Google rating: 4.0 from 8 reviews: https://www.google.com/maps/search/?api=1&query=Mary%20Cobb%20Attorney%20at%20Law%2C%20431%20Stowe%20Ave%2C%20Orange%20Park%2C%20FL%2032073
 
 ## Practice areas
-- Probate: When someone dies, probate is the court process that confirms who will handle the estate, gathers what the person owned, pays valid debts and passes what is left to the people entitled to it. In Florida, the person the court appoints is called the personal representative.
-- Wills & Trusts: A will says who receives your property and who should handle your estate. A trust can hold property during your lifetime and pass it on later, often without a full probate case. Which tool fits depends on your family and what you own.
-- Estate Planning: Estate planning means deciding ahead of time who inherits, who can make decisions for you if you cannot, and how to make things easier for the people you leave behind. The firm describes its focus as basic estate planning.
-- Probate Alternatives: Not every estate needs full probate. Depending on the facts, Florida law offers shorter routes, such as summary administration, and some property passes straight to a named beneficiary. A conversation can sort out what may apply.
-- Lifetime Documents: Lifetime documents work during your life rather than after it. They typically include a durable power of attorney for financial matters, a designation of health care surrogate and a living will, so the right person can act if you are unable to.
-- Guardian Advocacy: Guardian advocacy is a Florida court process that lets a family member or other trusted person be appointed to help an adult with a developmental disability make certain decisions, often without a full guardianship.
+- Probate (https://rgwebd.github.io/cobblawfirm/probate.html): When someone dies, probate is the court process that confirms who will handle the estate, gathers what the person owned, pays valid debts and passes what is left to the people entitled to it. In Florida, the person the court appoints is called the personal representative.
+- Wills & Trusts (https://rgwebd.github.io/cobblawfirm/wills-trusts.html): A will says who receives your property and who should handle your estate. A trust can hold property during your lifetime and pass it on later, often without a full probate case. Which tool fits depends on your family and what you own.
+- Estate Planning (https://rgwebd.github.io/cobblawfirm/estate-planning.html): Estate planning means deciding ahead of time who inherits, who can make decisions for you if you cannot, and how to make things easier for the people you leave behind. Our practice focuses on basic estate planning.
+- Probate Alternatives (https://rgwebd.github.io/cobblawfirm/probate-alternatives.html): Not every estate needs full probate. Depending on the facts, Florida law offers shorter routes, such as summary administration, and some property passes straight to a named beneficiary. A conversation can sort out which route fits.
+- Lifetime Documents (https://rgwebd.github.io/cobblawfirm/lifetime-documents.html): Lifetime documents work during your life rather than after it. They typically include a durable power of attorney for financial matters, a designation of health care surrogate and a living will, so the right person can act if you are unable to.
+- Guardian Advocacy (https://rgwebd.github.io/cobblawfirm/guardian-advocacy.html): Guardian advocacy is a Florida court process that lets a family member or other trusted person be appointed to help an adult with a developmental disability make certain decisions, often without a full guardianship.
 
 ## Pages
 - [Home](https://rgwebd.github.io/cobblawfirm/): overview, how the firm works, history figures and a situation guide
 - [Practice Areas](https://rgwebd.github.io/cobblawfirm/practice-areas.html): the six practice areas and a glossary of estate terms
+  - [Probate](https://rgwebd.github.io/cobblawfirm/probate.html): Help with Florida probate in Orange Park and Clay County: opening an estate, guiding the personal representative, wills and intestate estates. Call (904) 269-5800.
+  - [Wills & Trusts](https://rgwebd.github.io/cobblawfirm/wills-trusts.html): Florida wills, revocable living trusts and updates to older documents for Orange Park and Clay County families. Plain-language guidance. Call (904) 269-5800.
+  - [Estate Planning](https://rgwebd.github.io/cobblawfirm/estate-planning.html): Basic estate planning for Orange Park families: wills, trusts, powers of attorney, health care documents and beneficiary reviews. Call (904) 269-5800.
+  - [Probate Alternatives](https://rgwebd.github.io/cobblawfirm/probate-alternatives.html): When full probate may not be needed in Florida: summary administration, property that passes outside probate and small or older estates. Orange Park, FL. Call (904) 269-5800.
+  - [Lifetime Documents](https://rgwebd.github.io/cobblawfirm/lifetime-documents.html): Florida lifetime documents: durable power of attorney, designation of health care surrogate and living will. Plain-language help in Orange Park. Call (904) 269-5800.
+  - [Guardian Advocacy](https://rgwebd.github.io/cobblawfirm/guardian-advocacy.html): Florida guardian advocacy for adults with developmental disabilities: what it is, who can serve and how the court process works. Orange Park, FL. Call (904) 269-5800.
 - [Our History](https://rgwebd.github.io/cobblawfirm/our-history.html): history since 1984, attorney biography and Florida Bar record
-- [Visit](https://rgwebd.github.io/cobblawfirm/visit.html): address, map, typical hours, access and FAQ
+- [Visit](https://rgwebd.github.io/cobblawfirm/visit.html): address, map, office hours, access and FAQ
 
 ## Notes
 - Attorney advertising. The hiring of a lawyer is an important decision that should not be based solely upon advertisements.
 - General information only, not legal advice. Contacting the firm does not create an attorney-client relationship.
-- This is a design preview built by RGWebD from the firm's public website, its Google listing and The Florida Bar's public profile.
+- This is a design preview by RGWebD.

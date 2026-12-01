@@ -25,7 +25,10 @@ def ic(name):
 SEAL=open('assets/brand/seal-ink.svg').read().replace('<svg ','<svg aria-hidden="true" class="seal-svg" ').replace('#1b2532','currentColor')
 MONO=open('assets/brand/mono-ink.svg').read().replace('<svg ','<svg aria-hidden="true" class="seal-svg" ').replace('#1b2532','currentColor')
 NAV=[('index.html','Home'),('practice-areas.html','Practice Areas'),('our-history.html','Our History'),('visit.html','Visit')]
-def chip(t): return f'<span class="src">{E(t)}</span>'
+from areas import PAGES
+AREA_LINKS=[(PAGES[a[0]]['slug'],a[1]) for a in AREAS]
+def chip(t): return ''  # source chips removed: demos read as the finished site
+CHEV='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 def callbtn(cls='',label=None):
     return f'<a class="btn call {cls}" href="tel:{TEL}">{ic("phone")}<span>{label or "Call "+PHONE}</span></a>'
 def dirbtn(cls='ghost'):
@@ -52,17 +55,28 @@ def head(title,desc,path,ld,extra=''):
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">{lds}{extra}</head>'''
 def header(cur):
-    links=''.join(f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h,t in NAV)
+    in_pa = cur=='practice-areas.html' or cur in [h for h,_ in AREA_LINKS]
+    sub=''.join(f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h,t in AREA_LINKS)
+    def item(h,t):
+        if h!='practice-areas.html': return f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>'
+        return f'<div class="dd{" cur" if in_pa else ""}"><a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-pa" aria-label="Show practice areas">{CHEV}</button><div class="dd-menu" id="dd-pa"><p class="dd-h">RE: Practice areas</p>{sub}<a class="dd-all" href="practice-areas.html">All six, on one page</a></div></div>'
+    def mitem(h,t):
+        if h!='practice-areas.html': return f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>'
+        return f'<div class="mdd"><div class="mdd-row"><a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a><button type="button" class="mdd-btn" aria-expanded="false" aria-controls="mdd-pa" aria-label="Show practice areas">{CHEV}</button></div><div class="mdd-menu" id="mdd-pa" hidden>{sub}</div></div>'
+    links=''.join(item(h,t) for h,t in NAV)
+    mlinks=''.join(mitem(h,t) for h,t in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a><div class="meter" aria-hidden="true"><span class="ink"></span><svg class="nib" viewBox="0 0 24 24"><path d="M12 2l6 9-6 11-6-11z" fill="currentColor"/><path d="M12 9v7" stroke="#f4eee2" stroke-width="1.4"/><circle cx="12" cy="10" r="1.6" fill="#f4eee2"/></svg></div>
 <header class="top"><div class="wrap top-in"><a class="brand" href="index.html" aria-label="{NAME} home"><span class="bseal">{MONO}</span><span class="bword"><b>The Cobb</b><i>Law Firm, P.A.</i></span></a>
 <nav class="nav" aria-label="Main">{links}</nav><div class="top-cta">{callbtn("sm")}</div>
 <button class="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button></div>
-<div id="mnav" class="mnav" hidden><nav aria-label="Mobile">{links}</nav><div class="mnav-cta">{callbtn()}{dirbtn()}</div></div></header>'''
+<div id="mnav" class="mnav" hidden><nav aria-label="Mobile">{mlinks}</nav><div class="mnav-cta">{callbtn()}{dirbtn()}</div></div></header>'''
 def footer():
     links=''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)
+    alinks=''.join(f'<a href="{h}">{t}</a>' for h,t in AREA_LINKS)
     return f'''<footer class="foot"><div class="wrap foot-in">
 <div class="f-brand"><span class="fseal">{SEAL}</span><p class="f-name">{NAME}</p><p>Successor to Cobb &amp; Cobb, P.A. and to the practice Richard W. Cobb opened in 1984.</p></div>
-<div><p class="f-h">The office</p><p>{STREET}<br>{CITY}, Florida {ZIP}</p><p><a href="tel:{TEL}">{PHONE}</a> · no texts</p><p>By appointment. Typically Mon–Thu, 9 AM–2 PM <span class="muted">(per the firm’s website; call to confirm)</span></p></div>
+<div><p class="f-h">The office</p><p>{STREET}<br>{CITY}, Florida {ZIP}</p><p><a href="tel:{TEL}">{PHONE}</a> · no texts</p><p>By appointment · Mon–Thu, 9 AM–2 PM</p></div>
+<div><p class="f-h">Practice areas</p><p class="f-links">{alinks}</p></div>
 <div><p class="f-h">Pages</p><p class="f-links">{links}<a href="llms.txt">llms.txt</a></p></div>
 <div><p class="f-h">Responsible attorney</p><p>{ATTY}<br>Florida Bar #23972<br><a href="{BAR}" target="_blank" rel="noopener">Florida Bar profile ↗</a></p></div></div>
 <div class="wrap legal"><p><b>Attorney advertising.</b> The hiring of a lawyer is an important decision that should not be based solely upon advertisements.</p>
