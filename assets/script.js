@@ -58,6 +58,7 @@ $$('.dd').forEach(dd=>{const b=$('.dd-btn',dd),m=$('.dd-menu',dd);let t=null;
  b.addEventListener('click',()=>set(!dd.classList.contains('open')));
  dd.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){e.preventDefault();set(false);esc=true;b.focus({preventScroll:true});esc=false}
   if(e.key==='ArrowDown'&&(e.target===b||e.target===dd.firstElementChild)){e.preventDefault();set(true);const f=$('a',m);if(f)f.focus()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')&&!dd.contains(document.activeElement))set(false)});
  document.addEventListener('click',e=>{if(!dd.contains(e.target))set(false)})});
 $$('.mdd-btn').forEach(b=>{const m=document.getElementById(b.getAttribute('aria-controls'));
  b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Hide practice areas':'Show practice areas');m.hidden=!o});
